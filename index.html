@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinic Appointment Booking</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+        }
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Health Clinic Appointment</h2>
+
+    <!-- Full Name -->
+    <form onsubmit="return printSummary();">
+
+        <!-- Full Name -->
+        <label for="fullname">Full Name:</label><br>
+        <input type="text" id="fullname" required><br><br>
+
+        <!-- ID Number -->
+        <label for="idnum">ID Number:</label><br>
+        <input type="text" id="idnum" required><br><br>
+
+        <!-- Service Dropdown -->
+        <label for="service">Select Service:</label><br>
+        <select id="service">
+            <option>Dental Check-up</option>
+            <option>Eye Check-up</option>
+            <option>Physical Exam</option>
+        </select><br><br>
+
+        <!-- Sessions -->
+        <label for="sessions">Number of Sessions (max 3):</label><br>
+        <input type="number" id="sessions" min="1" max="3" required><br><br>
+
+        <!-- Customer Type -->
+        <label for="custType">Customer Type:</label><br>
+        <select id="custType">
+            <option>Regular</option>
+            <option>PWD/Senior</option>
+        </select><br><br>
+
+        <!-- Submit -->
+        <input type="submit" value="Book Appointment">
+
+    </form>
+
+    <!-- OUTPUT -->
+    <div id="output" class="output">
+        <h3>Your Appointment Summary will appear here once u are done...</h3>
+    </div>
+
+</div>
+
+<script>
+
+    // FUNCTION: Calculate subtotal using switch case
+    function calculateSubtotal(service, sessions) {
+        let price;
+
+        switch(service) {
+            case "Dental Check-up":
+                price = 850;
+                break;
+            case "Eye Check-up":
+                price = 900;
+                break;
+            case "Physical Exam":
+                price = 800;
+                break;
+            default:
+                return "Service not found";
+        }
+
+        return price * sessions;
+    }
+
+    // FUNCTION: Calculate discount using if-else
+    function calculateDiscount(total, custType) {
+        if (custType === "PWD/Senior") {
+            return total * 0.15;
+        } else {
+            return 0;
+        }
+    }
+
+    // FUNCTION: Print Summary
+    function printSummary() {
+
+        // GET VALUES
+        let name = document.getElementById("fullname").value;
+        let id = document.getElementById("idnum").value;
+        let service = document.getElementById("service").value;
+        let sessions = parseInt(document.getElementById("sessions").value);
+        let custType = document.getElementById("custType").value;
+
+        // CALCULATIONS
+        let subtotal = calculateSubtotal(service, sessions);
+        let discount = calculateDiscount(subtotal, custType);
+        let total = subtotal - discount;
+
+        // SERVICE LABEL (as required - note different values)
+        let serviceLabel;
+
+        switch(service) {
+            case "Dental Check-up":
+                serviceLabel = "Dental Check-up (PHP 150)";
+                break;
+            case "Eye Check-up":
+                serviceLabel = "Eye Check-up (PHP 200)";
+                break;
+            case "Physical Exam":
+                serviceLabel = "Physical Exam (PHP 250)";
+                break;
+            default:
+                serviceLabel = "Unknown Service";
+        }
+
+        // DISPLAY OUTPUT using innerHTML
+        document.getElementById("output").innerHTML = `
+            <h3>Appointment Summary</h3>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>ID Number:</strong> ${id}</p>
+            <p><strong>Service:</strong> ${serviceLabel}</p>
+            <p><strong>Sessions:</strong> ${sessions}</p>
+            <p><strong>Customer Type:</strong> ${custType}</p>
+            <p><strong>Subtotal:</strong> PHP ${subtotal}</p>
+            <p><strong>Discount:</strong> PHP ${discount}</p>
+            <p><strong>Total:</strong> PHP ${total}</p>
+        `;
+
+        // PREVENT PAGE RELOAD
+        return false;
+    }
+
+</script>
+
+</body>
+</html>
